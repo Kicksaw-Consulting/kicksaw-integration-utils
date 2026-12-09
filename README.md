@@ -158,3 +158,23 @@ def download_and_process(s3_object_key, bucket_name):
 ```
 
 Just take what'cha need!
+
+## Salesforce authentication (`SfClient`)
+
+`SfClient` logs in with the OAuth 2.0 JWT bearer flow when `consumer_key` and
+`private_key` (PEM string) are passed; no password, security token or SOAP
+`login()` is used. Without them it falls back to username + password + security
+token via SOAP `login()`, which Salesforce retires in Summer '27.
+
+```python
+SfClient(
+    username="integration@example.com",
+    domain="test",            # "test" for sandboxes, omit/"login" for production
+    consumer_key="3MVG9...",  # External Client App / Connected App consumer key
+    private_key=pem_string,   # matches the certificate uploaded to the app
+    version="59.0",           # optional; defaults to simple-salesforce's default
+)
+```
+
+The integration user must be pre-authorized on the app (admin-approved users)
+with the `api` scope.
