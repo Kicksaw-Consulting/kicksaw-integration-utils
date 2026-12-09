@@ -11,7 +11,7 @@ env:
 jobs:
   test:
     name: Test with python-${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
